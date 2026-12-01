@@ -1,6 +1,11 @@
 # E-commerce Reviews – What frustrates customers most?
 
-> **Answer:** Two problems hold 86% of negative reviews. The larger one is **orders that had not arrived**, and the other is **orders that arrived wrong, incomplete, damaged or poor**. Delivery records confirm the first and separate it from the second. Better delivery alone would not be enough: 60% of negative reviews came from orders delivered on time.
+> [!IMPORTANT]
+> **Two problems contain 86% of negative reviews.**
+> - **Orders not arrived, or with a problem still unresolved:** 54% of negative reviews.
+> - **Orders that arrived wrong, incomplete, damaged or poor:** 31%.
+>
+> Faster delivery alone would not be enough, because 60% of negative reviews came from orders delivered on time.
 
 ![Interactive customer review map](assets/review-map.gif)
 
@@ -8,27 +13,22 @@
 
 ## Goal
 
-Help a customer-experience team decide what to fix first without reading 36,567 reviews. The question underneath: **do complaints gather around a few concrete problems, or spread across everything customers talk about?** If they gather, "fix the top two issues" is a realistic plan. If they spread, it is not.
+Help a customer-experience team decide what to fix first without reading 36,567 reviews. **Do complaints gather around a few concrete problems, or spread across everything customers talk about?** Only if they gather is "fix the top two issues" a realistic plan.
 
 ## Context
 
-The data is the public [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) dataset of Brazilian marketplace reviews, written in Portuguese.
+The data is the public [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) dataset of Brazilian marketplace reviews, in Portuguese. It was a course project in natural language processing, and the checks against delivery records were added later.
 
-- **98,410 reviews, of which 40,641 contain text.** Removing texts under 12 characters, such as "ok" or "bom", leaves 36,567.
-- **1–2 stars count as negative** (28.9% of the modelled reviews), 3 as neutral, 4–5 as positive (62.2%).
-- **Unhappy customers write more.** 75% of negative reviewers leave text, against 35% of positive ones. Only 14.6% of *all* reviews are negative, so shares in this project describe people who wrote something.
-- **English snippets** in the app come from a published translation file. All modelling uses the Portuguese text.
-
-This was a course project in natural language processing. The checks against delivery records were added later.
+- **Scope:** 98,410 reviews, 40,641 with text, 36,567 modelled.
+- **Labels:** 1–2 stars are negative (28.9% of modelled reviews), 3 neutral, 4–5 positive.
+- **Bias:** 75% of unhappy customers leave text, against 35% of happy ones. Only 14.6% of *all* reviews are negative, so the findings describe people who wrote something.
 
 ## Skills
 
-- **Text preparation:** cleaning, length filtering and labelling of Portuguese reviews
-- **NLP embeddings:** three model families compared under one pipeline
-- **Unsupervised learning:** clustering, dimensionality reduction and neighbour analysis
-- **Validation:** 20-seed and cluster-count stability checks, bootstrap intervals, and a test against independent delivery records
-- **Product building:** an interactive Streamlit app for non-technical users
-- **Insight communication:** turning clusters into decisions about what to fix
+- **Text preparation:** cleaning, filtering and labelling Portuguese reviews
+- **NLP and unsupervised learning:** embeddings, clustering, dimensionality reduction, neighbour analysis
+- **Validation:** stability checks, model comparison, and a test against independent delivery records
+- **Product and communication:** a Streamlit app and recommendations for non-technical users
 
 ## Tech Stack
 
@@ -41,34 +41,32 @@ This was a course project in natural language processing. The checks against del
 
 ## Results
 
-**Two of seven clusters hold 86% of negative reviews, in 38% of all reviews.**
+The model sorted the reviews into seven groups of similar text. **Two of them contain 86% of all negative reviews.**
 
-| Problem | Share of reviews | Share of negative reviews | Negative rate | What the delivery records say |
-|---|---|---|---|---|
-| **1. The order had not arrived** | 21% | 54% | 75% | 44% were undelivered when the review was requested, against 13% overall |
-| **2. The order arrived wrong, incomplete, damaged or poor** | 17% | 31% | 52% | 94% were delivered on time |
-| The other five clusters, mostly praise | 62% | 14% | 1–15% | 87–97% were delivered on time |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/negative-reviews-by-group-dark.svg">
+  <img alt="Bar chart of negative reviews in seven groups. Not arrived or still unresolved has 5,745 and wrong, incomplete, damaged or poor has 3,313. The other five have 72 to 640 each." src="assets/negative-reviews-by-group-light.svg">
+</picture>
 
-- **The first problem is real, not just wording.** The model saw only text, yet this one cluster contains **70% of all undelivered orders**.
-- **An undelivered order is the strongest trigger for a bad review.** 83% of those reviews are negative, against 41% when late and 20% when on time.
-- **Delivery is not the whole story.** 38% of negative reviews come from undelivered orders, 3% from late ones and **60% from orders delivered on time**. Order accuracy and product quality account for much of that 60%.
-- **The second cluster is mixed.** Reading a sample of 30 of its negative reviews shows missing items, wrong items, damage and poor quality. 28% of the cluster is positive, so it needs a closer look before anyone acts on a single cause.
+| Group | Share of all negative reviews | Negative reviews within the group | Negative reviews from undelivered orders |
+|---|---|---|---|
+| **1. Not arrived, or still unresolved** | 54% | 75% | 53% |
+| **2. Wrong, incomplete, damaged or poor** | 31% | 52% | 7% |
+| The other five groups, mostly praise | 14% | 1–15% | 47% |
 
-### The app
+- **Delivery records separate the two problems.** The model read only the review text, yet the first group contains **70% of all undelivered orders**.
+- **Undelivered orders get the worst reviews.** 83% are negative, against 41% for late orders and 20% for on-time orders.
+- **Delivery explains only part of the problem.** 60% of negative reviews come from orders delivered on time.
 
-- **Business Summary:** KPIs, topic and mood distributions, monthly trend, word clouds.
-- **Projection Map:** every dot is a review. Colour by mood, topic or cluster, switch between UMAP, t-SNE and PCA, and filter by date, topic, mood or free text.
-- **Review Deepdive:** click, lasso or box-select dots to read the reviews and explore their nearest neighbours.
-- **Methods:** projection and clustering diagnostics for the technical reader.
+The **[app](https://interactive-customer-review-map.streamlit.app/)** shows every review as a dot. Users can colour by mood, topic or group, filter by date or text, and open the reviews behind any area.
 
 ## Recommendation
 
 These follow from observed patterns. They are not tested interventions.
 
-- **Act before the review request goes out on undelivered orders.** Contact the customer first, because 83% of these reviews are negative.
-- **Treat order accuracy as a second, separate project.** Faster delivery will not fix wrong, missing or damaged items, because 91% of the negative reviews in that cluster came from orders delivered on time.
-- **Split the second cluster by cause before assigning owners.** Missing items, wrong items, damage and quality belong to different teams.
-- **Track the two clusters monthly** as early-warning signals, and check the first one against delivery records.
+- **Contact customers with undelivered orders before the review request goes out.**
+- **Run order accuracy as a separate project.** 91% of the negative reviews in the second group came from on-time orders, so faster delivery will not fix them.
+- **Sort the second group by cause before assigning it to a team.** It mixes missing, wrong, damaged and poor-quality items, and 28% of its reviews are positive.
 
 ---
 
@@ -76,61 +74,85 @@ These follow from observed patterns. They are not tested interventions.
 
 ```mermaid
 flowchart LR
-    A["<b>1. Frame</b><br/>few problems,<br/>or general unhappiness?"] --> B["<b>2. Analyse</b><br/>embed the text,<br/>find where complaints sit"]
-    B --> C["<b>3. Pivot</b><br/>labels, cluster count,<br/>and the conclusion"]
-    C --> D["<b>4. Choose</b><br/>weigh each method<br/>against an alternative"]
-    D --> E["<b>5. Validate</b><br/>seeds, models,<br/>delivery records"]
+    A["<b>98,410</b><br/>reviews"] --> B["<b>36,567</b><br/>with usable text"]
+    B --> C["<b>7 groups</b><br/>of similar text"]
+    C --> D["<b>2 groups</b> contain<br/>86% of negatives"]
+    D --> E["<b>2 problems</b><br/>to fix"]
+    R[("Delivery<br/>records")] -.->|check| D
 ```
 
-### 1. Frame the problem
+### 1. Business understanding
 
-The usual approach trains a model to predict whether a review is negative. Here the star rating already says so. What a team lacks is **where** the complaints sit and whether they share a cause. I therefore turned each review into a point, so that similar reviews lie close together, and asked whether negative reviews form dense islands or spread thinly.
+- **Known:** star ratings show *whether* a customer is unhappy.
+- **Missing:** what they are unhappy *about*.
+- **Question:** if reviews with similar text are placed together, do the negative ones end up in the same groups?
 
-### 2. Analyse
+**Decision: group similar reviews instead of predicting ratings**
+- **Why:** the ratings already exist, so predicting them adds nothing.
+- **Trade-off:** a person has to read each group to understand its topic.
 
-I measured concentration in two ways, so that the answer would not depend on one method:
+### 2. Data understanding
 
-- **By cluster:** how unevenly are negative reviews spread across groups of similar reviews?
-- **By neighbour, without clusters:** of the 20 reviews closest to a negative one, how many are negative? The answer is 60–73% across the three models, against 29% by chance.
+- Checked star ratings, text length and missing text.
+- Compared star ratings with a Portuguese dictionary of positive and negative words.
+- Found that the two agree on only 46% of reviews, because many complaints are written politely.
 
-Both say that complaints gather. The answer to the research question is **both patterns at once**: a few complaint-heavy regions, plus a thinner layer spread across other topics.
+**Decision: use stars, not the dictionary, to mark a review as negative**
+- **Why:** stars are the customer's own judgment.
+- **Trade-off:** one rating covers delivery, product and service together.
 
-### 3. Pivot
+### 3. Data preparation
 
-- **Labels: from words to stars.** A Portuguese sentiment dictionary looked like a natural label, but it agreed with star ratings only 46% of the time. Only about a quarter of 1–2 star reviews use negative words, because many complaints are polite. I kept stars as the label and the dictionary as a diagnostic.
-- **Cluster count: from the best score to a useful one.** The silhouette score, which measures how separate clusters are, favoured two clusters. Two groups only restate "happy" and "unhappy". I fixed seven for all models, giving up separation to gain readable themes.
-- **Conclusion: from one problem to two.** The first version of this README read the cluster keywords and concluded that the problem was logistics, not product quality. Joining the delivery records showed that 60% of negative reviews came from orders delivered on time, so I rewrote the conclusion.
+- Converted the text to lowercase and removed links, digits and common filler words.
+- Removed texts under 12 characters, such as "ok". This kept 90% of them.
 
-### 4. Choose a solution, and what each choice costs
+**Decision: keep full words instead of cutting them to their root (stemming)**
+- **Why:** cutting merges different words and makes examples hard to read.
+- **Trade-off:** about twice as many distinct words to handle.
 
-| Decision | Alternative | Why this one | Trade-off |
-|---|---|---|---|
-| Unsupervised map | Train a sentiment classifier | Stars already give sentiment, and the team needs causes | No accuracy score to report, and clusters need interpretation |
-| Star rating as label | Sentiment dictionary | Captures polite complaints | One star rating mixes delivery, product and service |
-| Keep full words | Stemming | Stemming halves the vocabulary but merges distinct words and makes examples hard to read | Larger, sparser vocabulary |
-| Drop texts under 12 characters | Keep everything | Removes "ok" and "bom" while keeping 90% of texts | Loses very short complaints |
-| MiniLM for the two-problem result | BERTimbau or OpenCLIP | Clusters agree best with sentiment (adjusted mutual information 0.20, against 0.18 and 0.07) | Multilingual, so it may miss Portuguese nuance |
-| K-means with seven clusters | Spectral clustering | Scales to every review, and spectral clustering scored −0.20 on silhouette for MiniLM | Forces each review into one group |
-| Maps for exploring, full vectors for conclusions | Judge from the 2-D picture | Projections distort distances | The picture and the numbers can look different |
+### 4. Modelling
 
-**Why compare three models?** To see whether the result belongs to the customers or to the model. BERTimbau is trained on Brazilian Portuguese, MiniLM on many languages, and OpenCLIP on text paired with images, so agreement among them is informative.
+- Turned each review into numbers that represent its meaning (embeddings).
+- Used three models: **MiniLM** (many languages), **BERTimbau** (Portuguese) and **OpenCLIP** (text and images).
+- Grouped similar reviews with K-means.
+- Drew 2-D maps with PCA, t-SNE and UMAP, for exploring only.
 
-### 5. Validate
+**Decision: seven groups instead of two**
+- **Why:** two groups separate more cleanly (silhouette score), but they only show happy and unhappy customers. Seven show topics.
+- **Trade-off:** the groups overlap more.
 
-- **Model:** the two most negative clusters hold 86% of negative reviews in MiniLM, 82% in BERTimbau and **45% in OpenCLIP**. The two language models agree. OpenCLIP, trained for images, separates complaints poorly.
-- **Random start:** with seven clusters, 19 of 20 seeds give 85–87%. One gives 63%.
-- **Number of clusters:** from 4 to 10 clusters, the groups where most reviews are negative together hold 86–91% of negative reviews, in 38–43% of all reviews. With eight or more clusters there are three or four such groups, so "two problems" depends on the zoom level, but the concentration does not.
-- **Independent data:** delivery dates never entered the model, and they match the first cluster.
+**Decision: report the MiniLM results**
+- **Why:** its groups match the star ratings best (adjusted mutual information 0.20, BERTimbau 0.18, OpenCLIP 0.07).
+- **Trade-off:** a Portuguese-only model may read some phrases better.
 
-### Limitations
+### 5. Evaluation
 
-- **Clusters overlap.** Silhouette scores are 0.06–0.10, so these are dense regions in one cloud, not separate groups.
-- **The "island" test disagrees across models.** It requires a cluster to be both negative and denser than average. BERTimbau and OpenCLIP each have one, and MiniLM has none.
-- **Delivery status is measured on the day the review was requested**, so it can miss partly delivered orders.
-- **A star rating is one number** for delivery, product and service together.
-- **One marketplace, one country, one language.** The themes may not transfer.
+I checked the result in five ways.
+
+- **Does it match real deliveries? Yes.** Most undelivered orders are in the first group, although the model never saw delivery data.
+- **Are negative reviews really close together? Yes.** Among the 20 reviews most similar to a negative one, 60–73% are also negative. Chance would give 29%.
+- **Does it repeat when I rerun it? Almost always.** In 19 of 20 reruns, two groups contain 85–87% of negative reviews. In one rerun, they contain 63%.
+- **Does it depend on the number of groups? Partly.** With 4 to 7 groups, two are mostly negative. With 8 to 10, three or four are. In every case, they contain 86–91% of negative reviews.
+- **Does it depend on the model? Partly.** Two groups contain 86% of negative reviews with MiniLM and 82% with BERTimbau, but only 45% with OpenCLIP.
+
+### 6. What changed my mind
+
+- **First conclusion:** the problem is delivery, not product quality. I based it on the most common words in each group.
+- **New evidence:** delivery records show that most negative reviews came from on-time orders.
+- **Final conclusion:** there are two problems, and each needs its own fix.
+
+### 7. Limitations
+
+> [!WARNING]
+> **The groups overlap.** Some reviews could belong to more than one (silhouette score 0.06–0.10), so the shares are approximate.
+
+- **Delivery status is from the day the review was requested.** It can miss orders delivered in parts.
+- **The data covers one marketplace, one country and one language.** Other markets may differ.
 
 ## Run it
+
+<details>
+<summary>Show the commands</summary>
 
 ```bash
 pip install -r requirements.txt
@@ -147,6 +169,7 @@ python scripts/run_submission_pipeline.py                     # full pipeline (e
 
 # recompute the figures in this README (see the script for the optional order and embedding checks)
 python scripts/check_readme_figures.py
+python scripts/make_charts.py        # redraw the chart
 
 # notebook: set PHASE3_RECOMPUTE = False and RUN_HEAVY_3D = False for a quick rerun
 jupyter notebook notebook/olist_negative_sentiment_geometry_analysis.ipynb
@@ -155,16 +178,23 @@ jupyter notebook notebook/olist_negative_sentiment_geometry_analysis.ipynb
 cd report && latexmk -pdf olist_negative_sentiment_geometry_report.tex
 ```
 
+</details>
+
 ## Structure
+
+<details>
+<summary>Show the folders</summary>
 
 ```text
 interactive-customer-review-map/
 ├── interactive-map-lite/     # Streamlit app (app.py, requirements.txt)
 ├── src/                      # data, preprocessing, embeddings, projection, clustering, evaluation
-├── scripts/                  # run_submission_pipeline.py, check_readme_figures.py and helpers
+├── scripts/                  # run_submission_pipeline.py, check_readme_figures.py, make_charts.py and helpers
 ├── notebook/                 # main analysis notebook
 ├── report/                   # LaTeX source, compiled PDF, figures
 ├── data/                     # source reviews + processed / projection caches
 ├── artifacts/                # cached evaluation tables (cluster sizes, topic table, CIs)
 └── assets/                   # README media
 ```
+
+</details>

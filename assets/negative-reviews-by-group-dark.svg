@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 454" width="960" height="454" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>Two of seven groups contain 86% of negative reviews</title>
+<rect width="960" height="454" fill="#0d1117"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#efefef">Two of seven groups contain 86% of negative reviews</text>
+<text x="24" y="62" font-size="15" fill="#9c9c9c">Negative reviews in each group, by delivery status on the day the review was requested</text>
+<rect x="24" y="83" width="13" height="13" rx="3" fill="#338ced"/>
+<text x="45" y="95" font-size="14" fill="#efefef">Order not delivered yet</text>
+<rect x="236" y="83" width="13" height="13" rx="3" fill="#e76624"/>
+<text x="257" y="95" font-size="14" fill="#efefef">Order delivered</text>
+<line x1="290.0" y1="122" x2="290.0" y2="408" stroke="#30363d"/>
+<text x="290.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">0</text>
+<line x1="380.0" y1="122" x2="380.0" y2="408" stroke="#30363d"/>
+<text x="380.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">1,000</text>
+<line x1="470.0" y1="122" x2="470.0" y2="408" stroke="#30363d"/>
+<text x="470.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">2,000</text>
+<line x1="560.0" y1="122" x2="560.0" y2="408" stroke="#30363d"/>
+<text x="560.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">3,000</text>
+<line x1="650.0" y1="122" x2="650.0" y2="408" stroke="#30363d"/>
+<text x="650.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">4,000</text>
+<line x1="740.0" y1="122" x2="740.0" y2="408" stroke="#30363d"/>
+<text x="740.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">5,000</text>
+<line x1="830.0" y1="122" x2="830.0" y2="408" stroke="#30363d"/>
+<text x="830.0" y="430" font-size="13" text-anchor="middle" fill="#9c9c9c">6,000</text>
+<text x="276" y="153.0" font-size="15" text-anchor="end" font-weight="600" fill="#efefef">Not arrived or still unresolved</text>
+<rect x="290" y="137.0" width="273.8" height="22" fill="#338ced"/>
+<path d="M565.8,137.0 H803.0 Q807.0,137.0 807.0,141.0 V155.0 Q807.0,159.0 803.0,159.0 H565.8 Z" fill="#e76624"/>
+<text x="817.0" y="153.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="600" fill="#efefef">5,745 (54%)</text>
+<text x="276" y="193.0" font-size="15" text-anchor="end" font-weight="600" fill="#efefef">Wrong, incomplete, damaged or poor</text>
+<rect x="290" y="177.0" width="18.8" height="22" fill="#338ced"/>
+<path d="M310.8,177.0 H584.2 Q588.2,177.0 588.2,181.0 V195.0 Q588.2,199.0 584.2,199.0 H310.8 Z" fill="#e76624"/>
+<text x="598.2" y="193.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="600" fill="#efefef">3,313 (31%)</text>
+<text x="276" y="233.0" font-size="15" text-anchor="end" font-weight="400" fill="#9c9c9c">Comments on delivery time</text>
+<rect x="290" y="217.0" width="31.1" height="22" fill="#338ced"/>
+<path d="M323.1,217.0 H343.6 Q347.6,217.0 347.6,221.0 V235.0 Q347.6,239.0 343.6,239.0 H323.1 Z" fill="#e76624"/>
+<text x="357.6" y="233.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="400" fill="#9c9c9c">640 (6%)</text>
+<text x="276" y="273.0" font-size="15" text-anchor="end" font-weight="400" fill="#9c9c9c">Comments on the store</text>
+<rect x="290" y="257.0" width="12.5" height="22" fill="#338ced"/>
+<path d="M304.5,257.0 H313.4 Q317.4,257.0 317.4,261.0 V275.0 Q317.4,279.0 313.4,279.0 H304.5 Z" fill="#e76624"/>
+<text x="327.4" y="273.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="400" fill="#9c9c9c">305 (3%)</text>
+<text x="276" y="313.0" font-size="15" text-anchor="end" font-weight="400" fill="#9c9c9c">Praise for arriving early</text>
+<rect x="290" y="297.0" width="12.1" height="22" fill="#338ced"/>
+<path d="M304.1,297.0 H312.6 Q316.6,297.0 316.6,301.0 V315.0 Q316.6,319.0 312.6,319.0 H304.1 Z" fill="#e76624"/>
+<text x="326.6" y="313.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="400" fill="#9c9c9c">296 (3%)</text>
+<text x="276" y="353.0" font-size="15" text-anchor="end" font-weight="400" fill="#9c9c9c">General praise</text>
+<rect x="290" y="337.0" width="3.9" height="22" fill="#338ced"/>
+<path d="M295.9,337.0 H304.5 Q308.5,337.0 308.5,341.0 V355.0 Q308.5,359.0 304.5,359.0 H295.9 Z" fill="#e76624"/>
+<text x="318.5" y="353.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="400" fill="#9c9c9c">206 (2%)</text>
+<text x="276" y="393.0" font-size="15" text-anchor="end" font-weight="400" fill="#9c9c9c">Praise for product quality</text>
+<rect x="290" y="377.0" width="0.0" height="22" fill="#338ced"/>
+<path d="M291.9,377.0 H292.5 Q296.5,377.0 296.5,381.0 V395.0 Q296.5,399.0 292.5,399.0 H291.9 Z" fill="#e76624"/>
+<text x="306.5" y="393.0" font-size="15" stroke="#0d1117" stroke-width="5" paint-order="stroke" font-weight="400" fill="#9c9c9c">72 (1%)</text>
+<line x1="290" y1="122" x2="290" y2="408" stroke="#9c9c9c"/></svg>
