@@ -1,0 +1,4 @@
+method,n_rows,path
+PCA,109701,data/projection_views/viz_pca.csv
+tSNE,109701,data/projection_views/viz_tsne.csv
+UMAP,109701,data/projection_views/viz_umap.csv
