@@ -13,15 +13,15 @@
 
 ## Goal
 
-Help a customer-experience team decide what to fix first without reading 36,567 reviews. **Do complaints gather around a few concrete problems, or spread across everything customers talk about?** Only if they gather is "fix the top two issues" a realistic plan.
+Help a customer-experience team decide what to fix first without reading 36,567 reviews. **Do complaints come from a few main problems, or from everything customers talk about?** If a few problems cause most of them, fixing those first is a realistic plan.
 
 ## Context
 
 The data is the public [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) dataset of Brazilian marketplace reviews, in Portuguese. It was a course project in natural language processing, and the checks against delivery records were added later.
 
-- **Scope:** 98,410 reviews, 40,641 with text, 36,567 modelled.
-- **Labels:** 1–2 stars are negative (28.9% of modelled reviews), 3 neutral, 4–5 positive.
-- **Bias:** 75% of unhappy customers leave text, against 35% of happy ones. Only 14.6% of *all* reviews are negative, so the findings describe people who wrote something.
+- **Size:** 98,410 reviews. 40,641 contain text, and 36,567 have enough text to analyse.
+- **Negative review:** 1 or 2 stars (28.9% of the analysed reviews). 3 stars is neutral, and 4 or 5 is positive.
+- **Who is included:** 75% of unhappy customers write a comment, against 35% of happy ones. Only 14.6% of *all* reviews are negative, so the results describe customers who wrote something.
 
 ## Skills
 
@@ -62,11 +62,13 @@ The **[app](https://interactive-customer-review-map.streamlit.app/)** shows ever
 
 ## Recommendation
 
-These follow from observed patterns. They are not tested interventions.
+These follow from patterns in the data. They have not been tested.
 
-- **Contact customers with undelivered orders before the review request goes out.**
-- **Run order accuracy as a separate project.** 91% of the negative reviews in the second group came from on-time orders, so faster delivery will not fix them.
-- **Sort the second group by cause before assigning it to a team.** It mixes missing, wrong, damaged and poor-quality items, and 28% of its reviews are positive.
+| Problem | Recommended action | Business reason |
+|---|---|---|
+| **Undelivered orders** | Contact the customer before asking for a review | 83% of these reviews are negative |
+| **Wrong, incomplete, damaged or poor orders** | Run a separate project on order accuracy and quality | 91% of the negative reviews in this group came from on-time orders, so faster delivery will not fix them |
+| **Mixed causes in the second group** | Sort its reviews by cause before assigning a team | It mixes several problems, and 28% of its reviews are positive |
 
 ---
 
@@ -83,13 +85,11 @@ flowchart LR
 
 ### 1. Business understanding
 
+**Goal:** find the problems behind most negative reviews, so the customer-experience team knows what to fix first.
+
 - **Known:** star ratings show *whether* a customer is unhappy.
 - **Missing:** what they are unhappy *about*.
 - **Question:** if reviews with similar text are placed together, do the negative ones end up in the same groups?
-
-**Decision: group similar reviews instead of predicting ratings**
-- **Why:** the ratings already exist, so predicting them adds nothing.
-- **Trade-off:** a person has to read each group to understand its topic.
 
 ### 2. Data understanding
 
@@ -97,18 +97,10 @@ flowchart LR
 - Compared star ratings with a Portuguese dictionary of positive and negative words.
 - Found that the two agree on only 46% of reviews, because many complaints are written politely.
 
-**Decision: use stars, not the dictionary, to mark a review as negative**
-- **Why:** stars are the customer's own judgment.
-- **Trade-off:** one rating covers delivery, product and service together.
-
 ### 3. Data preparation
 
 - Converted the text to lowercase and removed links, digits and common filler words.
 - Removed texts under 12 characters, such as "ok". This kept 90% of them.
-
-**Decision: keep full words instead of cutting them to their root (stemming)**
-- **Why:** cutting merges different words and makes examples hard to read.
-- **Trade-off:** about twice as many distinct words to handle.
 
 ### 4. Modelling
 
@@ -116,14 +108,6 @@ flowchart LR
 - Used three models: **MiniLM** (many languages), **BERTimbau** (Portuguese) and **OpenCLIP** (text and images).
 - Grouped similar reviews with K-means.
 - Drew 2-D maps with PCA, t-SNE and UMAP, for exploring only.
-
-**Decision: seven groups instead of two**
-- **Why:** two groups separate more cleanly (silhouette score), but they only show happy and unhappy customers. Seven show topics.
-- **Trade-off:** the groups overlap more.
-
-**Decision: report the MiniLM results**
-- **Why:** its groups match the star ratings best (adjusted mutual information 0.20, BERTimbau 0.18, OpenCLIP 0.07).
-- **Trade-off:** a Portuguese-only model may read some phrases better.
 
 ### 5. Evaluation
 
@@ -135,13 +119,23 @@ I checked the result in five ways.
 - **Does it depend on the number of groups? Partly.** With 4 to 7 groups, two are mostly negative. With 8 to 10, three or four are. In every case, they contain 86–91% of negative reviews.
 - **Does it depend on the model? Partly.** Two groups contain 86% of negative reviews with MiniLM and 82% with BERTimbau, but only 45% with OpenCLIP.
 
-### 6. What changed my mind
+### 6. Key decisions and trade-offs
+
+| Stage | Decision | Why | Trade-off |
+|---|---|---|---|
+| Business understanding | **Group similar reviews instead of predicting ratings** | The ratings already exist, so predicting them adds nothing. | A person has to read each group to understand its topic. |
+| Data understanding | **Use stars, not the dictionary, to mark a review as negative** | Stars are the customer's own judgment. | One rating covers delivery, product and service together. |
+| Data preparation | **Keep full words instead of cutting them to their root (stemming)** | Cutting merges different words and makes examples hard to read. | About twice as many distinct words to handle. |
+| Modelling | **Seven groups instead of two** | Two groups separate more cleanly (silhouette score), but they only show happy and unhappy customers. Seven show topics. | The groups overlap more. |
+| Modelling | **Report the MiniLM results** | Its groups match the star ratings best (adjusted mutual information 0.20, BERTimbau 0.18, OpenCLIP 0.07). | A Portuguese-only model may read some phrases better. |
+
+### 7. What changed my mind
 
 - **First conclusion:** the problem is delivery, not product quality. I based it on the most common words in each group.
 - **New evidence:** delivery records show that most negative reviews came from on-time orders.
 - **Final conclusion:** there are two problems, and each needs its own fix.
 
-### 7. Limitations
+### 8. Limitations
 
 > [!WARNING]
 > **The groups overlap.** Some reviews could belong to more than one (silhouette score 0.06–0.10), so the shares are approximate.
